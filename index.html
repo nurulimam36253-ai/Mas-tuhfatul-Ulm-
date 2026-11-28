@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAS Tuhfatul Ulum - Website Resmi</title>
+    <style>
+        /* --- RESET & VARIABEL WARNA --- */
+        :root {
+            --primary: #3b9b4b;      /* Hijau Madrasah */
+            --primary-dark: #3b9b4b;
+            --accent: #d97706;       /* Emas / Kuning */
+            --bg-light: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-badge {
+            background: var(--primary);
+            color: var(--white);
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 5rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #d1fae5;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #b45309;
+            transform: translateY(-2px);
+        }
+
+        /* --- CONTAINER UMUM --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title .underline {
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- SAMBUTAN & FOTO KEPALA SEKOLAH --- */
+        .kepsek-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .kepsek-img-wrapper {
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .kepsek-img {
+            width: 220px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            border: 4px solid var(--bg-light);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background-color: #e2e8f0;
+        }
+
+        .kepsek-info h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .kepsek-role {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .kepsek-quote {
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        /* --- VISI & MISI --- */
+        .visi-misi-section {
+            background-color: var(--white);
+        }
+
+        .vm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .vm-box {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: var(--radius);
+            border-top: 4px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .vm-box.misi {
+            border-top-color: var(--accent);
+        }
+
+        .vm-box h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .vm-box ul {
+            padding-left: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        .vm-box ul li {
+            margin-bottom: 0.7rem;
+        }
+
+        /* --- KATALOG EKSTRAKURIKULER --- */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.2rem;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .ekskul-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .ekskul-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ekskul-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .ekskul-thumb {
+            height: 170px;
+            width: 100%;
+            object-fit: cover;
+            background-color: #cbd5e1;
+        }
+
+        .ekskul-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ekskul-cat {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--primary);
+            background: #d1fae5;
+            padding: 3px 10px;
+            border-radius: 12px;
+            align-self: flex-start;
+            margin-bottom: 0.6rem;
+        }
+
+        .ekskul-body h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .ekskul-body p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .ekskul-footer {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ekskul-schedule {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .btn-detail {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-detail:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* --- HALAMAN DETAIL EKSTRAKURIKULER --- */
+        #detail-page {
+            display: none;
+            min-height: 80vh;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .btn-back:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .detail-container {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .detail-banner {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background-color: #cbd5e1;
+        }
+
+        .detail-content {
+            padding: 2.5rem;
+        }
+
+        .detail-header {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+        }
+
+        .detail-header h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin: 0.5rem 0;
+        }
+
+        .detail-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            background: var(--bg-light);
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .meta-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .meta-item strong {
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .detail-section {
+            margin-bottom: 2rem;
+        }
+
+        .detail-section h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.25rem;
+        }
+
+        .detail-list {
+            padding-left: 1.3rem;
+        }
+
+        .detail-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Form Pendaftaran Singkat di Halaman Detail */
+        .register-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-top: 2rem;
+        }
+
+        .register-box h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .form-group input, .form-group select {
+            padding: 0.7rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .alert-success {
+            display: none;
+            background: #dcfce7;
+            color: #166534;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--primary-dark);
+            color: #d1fae5;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: var(--white);
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 1rem 1.5rem;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .kepsek-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+
+            .vm-grid, .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-banner {
+                height: 200px;
+            }
+
+            .detail-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGASI -->
+    <header>
+'        <nav class="navbar">
+            <a onclick="showHome()" class="logo">
+                <div class="logo-badge">MTU</div>
+                <span>MAS TUHFATUL ULUM</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="goToSection('beranda')">Beranda</a></li>
+                <li><a onclick="goToSection('sambutan')">Kepala Sekolah</a></li>
+                <li><a onclick="goToSection('visimisi')">Visi & Misi</a></li>
+                <li><a onclick="goToSection('ekskul')">Ekstrakurikuler</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ==========================================
+         HALAMAN UTAMA (LANDING PAGE)
+    =========================================== -->
+    <main id="home-page">
+        <!-- HERO / NAMA SEKOLAH -->
+        <section class="hero" id="beranda">
+            <div class="hero-content">
+                <span class="hero-tag">MADRASAH ALIYAH SWASTA &bull; BERAKHLAK & BERPRESTASI</span>
+                <h1>MAS TUHFATUL ULUM</h1>
+                <p>Membentuk insan berilmu amaliah dan beramal ilmiah, berakhlakul karimah, serta unggul dalam iptek dan seni budaya.</p>
+                <a href="#ekskul" class="btn">Lihat Katalog Ekstrakurikuler</a>
+            </div>
+        </section>
+
+        <!-- SAMBUTAN & FOTO KEPALA SEKOLAH -->
+        <section class="container" id="sambutan">
+            <div class="section-title">
+                <h2>Sambutan Kepala Sekolah</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="kepsek-card">
+                <div class="kepsek-img-wrapper">
+                    <!-- Ganti src dengan path foto kepala sekolah di folder lokal Acode, misal: "kepsek.jpg" -->
+                    <img src="kepala.jpg" alt="Foto Kepala MAS Tuhfatul Ulum" class="kepsek-img">
+                </div>
+                <div class="kepsek-info">
+                    <h3>Moh. Ahmadi, S.Pd., M.Pd.</h3>
+                    <span class="kepsek-role">Kepala MAS Tuhfatul Ulum</span>
+                    <p class="kepsek-quote">
+                        "Assalamu'alaikum Warahmatullahi Wabarakatuh. Puji syukur ke hadirat Allah SWT atas segala limpahan rahmat-Nya. Selamat datang di website resmi MAS Tuhfatul Ulum. Kami terus berupaya membina peserta didik agar tumbuh menjadi generasi yang kuat dalam nilai keislaman, berwawasan luas, terampil, dan berprestasi di berbagai bidang."
+                    </p>
+                    <p>Semoga informasi pada laman ini bermanfaat bagi siswa, wali murid, serta masyarakat luas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISI & MISI -->
+        <section class="visi-misi-section" id="visimisi">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Visi & Misi Sekolah</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="vm-grid">
+                    <div class="vm-box">
+                        <h3>Visi MAS Tuhfatul Ulum</h3>
+                        <p>
+                            "Terwujudnya peserta didik yang beriman, bertakwa, berakhlakul karimah, berprestasi dalam ilmu pengetahuan dan teknologi, serta berdaya saing global berlandaskan nilai-nilai Ahlussunnah wal Jama'ah."
+                        </p>
+                    </div>
+                    <div class="vm-box misi">
+                        <h3>Misi MAS Tuhfatul Ulum</h3>
+                        <ul>
+                            <li>Menanamkan keimanan, ketakwaan, serta pembiasaan ibadah dan akhlak mulia dalam keseharian.</li>
+                            <li>Menyelenggarakan proses pembelajaran yang berkualitas, kreatif, dan adaptif terhadap perkembangan teknologi.</li>
+                            <li>Mengembangkan potensi, minat, dan bakat siswa melalui kegiatan ekstrakurikuler yang terprogram.</li>
+                            <li>Menciptakan lingkungan madrasah yang tertib, bersih, asri, dan kondusif bagi tumbuh kembang siswa.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KATALOG EKSTRAKURIKULER -->
+        <section class="container" id="ekskul">
+            <div class="section-title">
+                <h2>Katalog Ekstrakurikuler</h2>
+                <div class="underline"></div>
+            </div>
+
+            <!-- Tombol Filter Kategori -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="keagamaan">Keagamaan & Seni</button>
+                <button class="filter-btn" data-filter="olahraga">Olahraga</button>
+                <button class="filter-btn" data-filter="akademik">Sains & Teknologi</button>
+                <button class="filter-btn" data-filter="kepemimpinan">Kepemimpinan</button>
+            </div>
+
+          <!-- Grid Kartu Ekskul (Di-render otomatis oleh JavaScript) -->
+            <div class="ekskul-grid" id="ekskulGrid"></div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         HALAMAN DETAIL EKSTRAKURIKULER
+    =========================================== -->
+    <section id="detail-page" class="container">
+        <button class="btn-back" onclick="showHome()">&#8592; Kembali ke Katalog</button>
+        
+        <div class="detail-container">
+            <img id="det-img" src="" alt="Banner Ekskul" class="detail-banner">
+            
+            <div class="detail-content">
+                <div class="detail-header">
+                    <span id="det-cat" class="ekskul-cat">Kategori</span>
+                    <h1 id="det-title">Nama Ekstrakurikuler</h1>
+                </div>
+
+                <!-- Informasi Utama -->
+                <div class="detail-meta-grid">
+                    <div class="meta-item">
+                        <span>Pembina</span>
+                        <strong id="det-pembina">-</strong>
+                    </div>
+                    <div class="meta-item">
+                        <span>Jadwal Latihan</span>
+                        <strong id="det-jadwal">-</strong>
+                    </div>
+                    <div class="meta-item">
+                        <span>Lokasi Kegiatan</span>
+                        <strong id="det-lokasi">-</strong>
+                    </div>
+                </div>
+
+                <!-- Deskripsi Lengkap -->
+                <div class="detail-section">
+                    <h3>Tentang Ekstrakurikuler</h3>
+                    <p id="det-desc"></p>
+                </div>
+
+                <!-- Program Kerja & Kegiatan -->
+                <div class="detail-section">
+                    <h3>Program Kegiatan Utama</h3>
+                    <ul id="det-program" class="detail-list"></ul>
+                </div>
+
+                <!-- Prestasi -->
+                <div class="detail-section">
+                    <h3>Prestasi & Pencapaian</h3>
+                    <ul id="det-prestasi" class="detail-list"></ul>
+                </div>
+
+                <!-- Form Pendaftaran Anggota Baru -->
+                <div class="register-box">
+                    <h3>Formulir Minat Bergabung</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Tertarik mengikuti ekstrakurikuler <strong id="det-form-title">ini</strong>? Isi data singkat di bawah ini.</p>
+                    
+                    <form id="joinForm" onsubmit="submitJoinForm(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Nama Lengkap Siswa</label>
+                                <input type="text" id="siswaNama" placeholder="Contoh: Ahmad Fauzi" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Kelas</label>
+                                <select id="siswaKelas" required>
+                                    <option value="">-- Pilih Kelas --</option>
+                                    <option value="X">Kelas X</option>
+                                    <option value="XI">Kelas XI</option>
+                                    <option value="XII">Kelas XII</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn" style="margin-top: 1rem;">Daftar Sekarang</button>
+                    </form>
+                    <div id="joinSuccess" class="alert-success"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>MAS TUHFATUL ULUM</strong></p>
+        <p>Kepala Madrasah: Moh. Ahmadi, S.Pd., M.Pd.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">&copy; 2026 MAS Tuhfatul Ulum. Hak Cipta Dilindungi Undang-Undang.</p>
+    </footer>
+
+    <!-- JAVASCRIPT DATA & NAVIGASI HALAMAN -->
+    <script>
+        // 1. DATABASE DATA EKSTRAKURIKULER
+        const dataEkskul = [
+            {
+                id: "hadrah",
+                nama: "Seni Hadrah & Tilawah",
+                kategori: "keagamaan",
+                labelKategori: "Keagamaan & Seni",
+                gambar: "https://via.placeholder.com/800x400/065f46/ffffff?text=Seni+Hadrah+%26+Tilawah",
+                ringkasan: "Mengembangkan seni rebana islami, sholawat, serta bacaan Al-Qur'an yang merdu dan tartil.",
+                deskripsi: "Ekstrakurikuler Seni Hadrah & Tilawah menjadi wadah pembinaan bakat seni bernuansa Islami di MAS Tuhfatul Ulum, meliputi tabuhan rebana hadrah, vokal sholawat, serta seni membaca Al-Qur'an (tilawah).",
+                pembina: "Ust. Abdul Mughni, S.Pd.I.",
+                jadwal: "Kamis, 14.30 - 16.30 WIB",
+                lokasi: "Musholla & Aula Madrasah",
+                program: [
+                    "Latihan aransemen sholawat, vokal, dan pukulan rebana hadrah.",
+                    "Bimbingan makharijul huruf, tajwid, dan lagu tilawah Al-Qur'an.",
+                    "Penampilan pada peringatan hari besar Islam (PHBI) dan acara madrasah."
+                ],
+                prestasi: [
+                    "Juara 1 Festival Hadrah Pelajar Tingkat Kabupaten 2025",
+                    "Juara Harapan 1 MTQ / Tilawah Pelajar Tingkat Madrasah Aliyah 2024"
+                ]
+            },
+            {
+                id: "pramuka",
+                nama: "Pramuka Ambalan",
+                kategori: "kepemimpinan",
+                labelKategori: "Kepemimpinan",
+                gambar: "https://via.placeholder.com/800x400/1e3a8a/ffffff?text=Pramuka+Ambalan",
+                ringkasan: "Membentuk karakter kemandirian, kedisiplinan, dan jiwa kepemimpinan melalui kegiatan kepramukaan.",
+                deskripsi: "Gerakan Pramuka di MAS Tuhfatul Ulum melatih kedisiplinan, kemandirian, kerja sama tim, serta kepemimpinan siswa melalui kegiatan kepramukaan terpadu.",
+                pembina: "Pembina Pramuka MAS Tuhfatul Ulum",
+                jadwal: "Jumat, 14.00 - 16.30 WIB",
+                lokasi: "Lapangan Madrasah",
+                program: [
+                    "Latihan rutin kepramukaan, PBB, pioneering, dan tali-temali.",
+                    "Perkemahan Sabtu Minggu (Persami) dan pembinaan penegak.",
+                    "Kegiatan bakti sosial dan kebersihan lingkungan."
+                ],
+                prestasi: [
+                    "Juara Umum Lomba Penegak Tingkat Kecamatan 2025",
+                    "Juara 2 Pionering Kreatif Tingkat Kabupaten 2024"
+                ]
+            },
+            {
+                id: "it-komputer",
+                nama: "KIR & Teknologi Informasi",
+                kategori: "akademik",
+                labelKategori: "Sains & Teknologi",
+                gambar: "https://via.placeholder.com/800x400/0369a1/ffffff?text=KIR+%26+Teknologi+Informasi",
+                ringkasan: "Melatih keterampilan dasar pemrograman web, desain digital, dan karya tulis ilmiah.",
+                deskripsi: "Kelompok Ilmiah Remaja & Teknologi Informasi memfasilitasi siswa MAS Tuhfatul Ulum untuk belajar membuat website, desain grafis, pengenalan perangkat keras, serta penulisan karya ilmiah.",
+                pembina: "Tim Guru TIK MAS Tuhfatul Ulum",
+                jadwal: "Rabu, 15.00 - 17.00 WIB",
+                lokasi: "Laboratorium Komputer",
+                program: [
+                    "Pengenalan HTML, CSS, dan pembuatan halaman web sederhana.",
+                    "Desain poster digital dan konten edukasi madrasah.",
+                    "Bimbingan penyusunan karya tulis ilmiah dan presentasi."
+                ],
+                prestasi: [
+                    "Juara 1 Lomba Desain Poster Digital Tingkat Pelajar 2025",
+                    "Finalis Karya Tulis Ilmiah Remaja Tingkat Kabupaten 2024"
+                ]
+            },
+            {
+                id: "olahraga",
+                nama: "Futsal & Bola Voli",
+                kategori: "olahraga",
+                labelKategori: "Olahraga",
+                gambar: "https://via.placeholder.com/800x400/b45309/ffffff?text=Futsal+%26+Bola+Voli",
+                ringkasan: "Menyalurkan minat olahraga, menjaga kebugaran jasmani, serta menanamkan sportivitas.",
+                deskripsi: "Ekstrakurikuler Futsal dan Bola Voli membina teknik dasar permainan, kebugaran fisik, kekompakan tim, serta sikap sportif dalam bertanding.",
+                pembina: "Pembina Olahraga MAS Tuhfatul Ulum",
+                jadwal: "Selasa & Sabtu, 15.30 - 17.30 WIB",
+                lokasi: "Lapangan Olahraga Madrasah",
+                program: [
+                    "Latihan pemanasan, fisik dasar, dan teknik permainan.",
+                    "Latihan tanding persahabatan antar kelas dan antar madrasah.",
+                    "Persiapan turnamen olahraga pelajar."
+                ],
+                prestasi: [
+                    "Juara 2 Turnamen Futsal Antar MA/SMA 2025",
+                    "Juara 1 Bola Voli Putra Tingkat Kecamatan 2024"
+                ]
+            }
+        ];
+
+        // 2. RENDER KARTU KATALOG DI HALAMAN UTAMA
+        const ekskulGrid = document.getElementById('ekskulGrid');
+
+        function renderCards(filter = 'all') {
+            ekskulGrid.innerHTML = '';
+            dataEkskul.forEach(item => {
+                if (filter === 'all' || item.kategori === filter) {
+                    const card = document.createElement('div');
+                    card.className = 'ekskul-card';
+                    card.innerHTML = `
+                        <img src="${item.gambar}" alt="${item.nama}" class="ekskul-thumb">
+                        <div class="ekskul-body">
+                            <span class="ekskul-cat">${item.labelKategori}</span>
+                            <h4>${item.nama}</h4>
+                            <p>${item.ringkasan}</p>
+                            <div class="ekskul-footer">
+                                <span class="ekskul-schedule">${item.jadwal.split(',')[0]}</span>
+                                <button class="btn-detail" onclick="openDetail('${item.id}')">Lihat Detail</button>
+                            </div>
+                        </div>
+                    `;
+                    ekskulGrid.appendChild(card);
+                }
+            });
+        }
+
+        renderCards();
+
+        // 3. FUNGSI MEMBUKA HALAMAN DETAIL TIAP EKSTRAKURIKULER
+        function openDetail(id) {
+            const ekskul = dataEkskul.find(item => item.id === id);
+            if (!ekskul) return;
+
+            document.getElementById('det-img').src = ekskul.gambar;
+            document.getElementById('det-cat').textContent = ekskul.labelKategori;
+            document.getElementById('det-title').textContent = ekskul.nama;
+            document.getElementById('det-form-title').textContent = ekskul.nama;
+            document.getElementById('det-pembina').textContent = ekskul.pembina;
+            document.getElementById('det-jadwal').textContent = ekskul.jadwal;
+            document.getElementById('det-lokasi').textContent = ekskul.lokasi;
+            document.getElementById('det-desc').textContent = ekskul.deskripsi;
+
+            const progList = document.getElementById('det-program');
+            progList.innerHTML = ekskul.program.map(p => `<li>${p}</li>`).join('');
+
+            const presList = document.getElementById('det-prestasi');
+            presList.innerHTML = ekskul.prestasi.map(pr => `<li>${pr}</li>`).join('');
+
+            document.getElementById('joinForm').reset();
+            document.getElementById('joinSuccess').style.display = 'none';
+
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('detail-page').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 4. FUNGSI KEMBALI KE HALAMAN UTAMA
+        function showHome() {
+            document.getElementById('detail-page').style.display = 'none';
+            document.getElementById('home-page').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToSection(sectionId) {
+            document.getElementById('detail-page').style.display = 'none';
+            document.getElementById('home-page').style.display = 'block';
+            document.getElementById('navLinks').classList.remove('active');
+            
+            setTimeout(() => {
+                const target = document.getElementById(sectionId);
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            }, 50);
+        }
+
+        // 5. SIMULASI PENDAFTARAN DI HALAMAN DETAIL
+        function submitJoinForm(e) {
+            e.preventDefault();
+            const nama = document.getElementById('siswaNama').value;
+            const kelas = document.getElementById('siswaKelas').value;
+            const ekskulNama = document.getElementById('det-title').textContent;
+            
+            const alertBox = document.getElementById('joinSuccess');
+            alertBox.textContent = `Terima kasih, ${nama} (Kelas ${kelas})! Permintaan bergabung ke ekstrakurikuler ${ekskulNama} di MAS Tuhfatul Ulum telah tercatat.`;
+            alertBox.style.display = 'block';
+            document.getElementById('joinForm').reset();
+        }
+
+        // 6. FILTER KATEGORI & MENU MOBILE
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                renderCards(button.getAttribute('data-filter'));
+            });
+        });
+
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
